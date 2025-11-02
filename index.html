@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Location Tracking with Permission</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <h1>Live Location Tracker</h1>
+        <p>
+          Request permission to access your location, then keep an eye on every
+          update as we track your movement in real time. Nothing is stored or
+          shared&mdash;everything happens right in your browser.
+        </p>
+      </header>
+
+      <section class="card" aria-live="polite">
+        <h2>Permission Status</h2>
+        <div class="permission" id="permission" data-state="prompt">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="label" id="permissionLabel">Waiting for permission</span>
+        </div>
+        <noscript class="error">Enable JavaScript to request permission.</noscript>
+      </section>
+
+      <section class="card">
+        <h2>Controls</h2>
+        <div class="controls">
+          <button id="requestButton" type="button">Request Permission</button>
+          <button id="startButton" type="button" disabled>Start Tracking</button>
+          <button id="stopButton" type="button" disabled>Stop Tracking</button>
+        </div>
+        <p class="hint" id="supportHint"></p>
+      </section>
+
+      <section class="card" aria-live="polite" id="latestSection">
+        <h2>Latest Position</h2>
+        <div id="latest" class="latest">
+          <p>No location tracked yet.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Location History</h2>
+        <ol id="history" class="history" aria-live="polite"></ol>
+      </section>
+
+      <section class="card">
+        <h2>What gets tracked?</h2>
+        <ul class="bullets">
+          <li>Only coordinates and accuracy provided by your browser.</li>
+          <li>No data leaves this page&mdash;refresh to wipe the history.</li>
+          <li>You can stop tracking at any time.</li>
+        </ul>
+      </section>
+
+      <section class="card info">
+        <h2>Need help?</h2>
+        <p>
+          If your browser denies access, check the site permissions in your
+          address bar or system settings. On mobile, ensure location services are
+          enabled for your browser.
+        </p>
+      </section>
+    </main>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
