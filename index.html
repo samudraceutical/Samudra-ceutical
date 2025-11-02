@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samudra Ceutical - Location Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌊 Samudra Ceutical</h1>
+            <p class="subtitle">Ocean Medicinal Resources Tracker</p>
+        </header>
+
+        <main>
+            <!-- Permission Section -->
+            <section class="permission-section">
+                <div class="card">
+                    <h2>Location Tracking</h2>
+                    <p class="description">Enable location tracking to discover ocean medicinal resources near you</p>
+                    
+                    <div id="permissionStatus" class="status-badge">
+                        <span class="status-icon">⏳</span>
+                        <span class="status-text">Permission not requested</span>
+                    </div>
+
+                    <button id="requestPermissionBtn" class="btn btn-primary">
+                        Request Location Permission
+                    </button>
+
+                    <button id="startTrackingBtn" class="btn btn-success" style="display: none;">
+                        Start Tracking
+                    </button>
+
+                    <button id="stopTrackingBtn" class="btn btn-danger" style="display: none;">
+                        Stop Tracking
+                    </button>
+                </div>
+            </section>
+
+            <!-- Current Location Section -->
+            <section class="location-section">
+                <div class="card">
+                    <h2>Current Location</h2>
+                    <div id="currentLocation" class="location-info">
+                        <p class="no-data">No location data available</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Map Section -->
+            <section class="map-section">
+                <div class="card">
+                    <h2>Location Map</h2>
+                    <div id="map" class="map-container"></div>
+                </div>
+            </section>
+
+            <!-- Tracking History Section -->
+            <section class="history-section">
+                <div class="card">
+                    <div class="history-header">
+                        <h2>Tracking History</h2>
+                        <button id="clearHistoryBtn" class="btn btn-secondary">Clear History</button>
+                    </div>
+                    <div id="trackingHistory" class="history-list">
+                        <p class="no-data">No tracking history available</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Samudra Ceutical. Exploring ocean's medicinal treasures.</p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
